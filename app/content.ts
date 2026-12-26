@@ -42,7 +42,7 @@ const en = {
       },
       {
         tab: "Master’s", role: "Software Engineering master’s", place: "ESTG, Polytechnic of Porto", dates: "September 2022 to December 2024",
-        text: "I did it while working at DEUS. For my thesis I taught software to understand YouTube videos, which led to a paper published by Springer.",
+        text: "I did it while working at DEUS. My thesis was a tool that analyses influencer videos, picking out the objects, logos, speech and text in them. It led to a paper published by Springer.",
         with: "Python, YOLOv8, Whisper, microservices",
       },
       {
@@ -111,7 +111,7 @@ const pt: Content = {
       },
       {
         tab: "Mestrado", role: "Mestrado em Engenharia Informática", place: "ESTG, Politécnico do Porto", dates: "De setembro de 2022 a dezembro de 2024",
-        text: "Fiz o mestrado enquanto trabalhava na DEUS. Na tese, ensinei um programa a perceber vídeos do YouTube, e daí saiu um artigo publicado pela Springer.",
+        text: "Fiz o mestrado enquanto trabalhava na DEUS. Na tese, criei uma ferramenta que analisa vídeos de influenciadores e identifica objetos, logótipos, o que é dito e o texto que aparece. Deu origem a um artigo publicado pela Springer.",
         with: "Python, YOLOv8, Whisper, microsserviços",
       },
       {

@@ -4,7 +4,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { coffee, lights, shutter } from "./sound";
 
 const sounds = {
-  doors: () => [0.15, 0.4, 0.65].forEach((d) => shutter(d, 1)),
+  doors: () => shutter(0.2, 1.3),
   coffee,
   lights: () => lights(1.5), // when the beam comes on in globals.css
 };

@@ -5,7 +5,7 @@ import Car from "./car";
 import { years, type Content } from "./content";
 import { Blossom, Flake, Leaf, Mail, Pause, Play, Speaker, Spray, Sun } from "./icons";
 import Booth from "./booth";
-import { clicks, engine, hiss, shutter, toggleSound, windowMotor } from "./sound";
+import { drone, engine, hiss, parts, shutter, toggleSound, windowMotor } from "./sound";
 import Weather from "./weather";
 
 // Scene boundaries, in viewport heights scrolled.
@@ -119,7 +119,7 @@ export default function Drive({ t }: { t: Content["drive"] }) {
   useEffect(() => {
     const el = root.current!;
     const still = matchMedia("(prefers-reduced-motion: reduce)");
-    let raf = 0, last = performance.now(), travel = 0, speed = 0, e = 0, prevY = scrollY;
+    let loose = false, raf = 0, last = performance.now(), travel = 0, speed = 0, e = 0, prevY = scrollY;
 
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame);
@@ -128,7 +128,7 @@ export default function Drive({ t }: { t: Content["drive"] }) {
       const scrolled = scrollY - prevY;
       prevY = scrollY;
       const at = Math.max(0, scrollY - el.offsetTop) / innerHeight;
-      if (at > starts[END] + 1.2) return;
+      if (at > starts[END] + 1.2) return drone(null, 0, dt, false);
 
       const s = Math.max(0, starts.findLastIndex((v, i) => i < END && at >= v));
       setScene(s);
@@ -139,7 +139,9 @@ export default function Drive({ t }: { t: Content["drive"] }) {
       const eased = wanted * wanted * (3 - 2 * wanted);
       e = still.matches ? eased : e + (eased - e) * Math.min(1, dt * 9);
 
-      if ((e > 0.12) !== (apart.current > 0.12)) clicks();
+      if (!loose && e > 0.12 && eased >= e) { loose = true; parts(false); }
+      // Starts early on the way back, so it ends as the panels meet.
+      if (loose && e < 0.7 && eased < e) { loose = false; parts(true); }
       apart.current = e;
 
       const clock = painting.current ? now - painting.current : 0;
@@ -147,6 +149,7 @@ export default function Drive({ t }: { t: Content["drive"] }) {
       speed += (cruise * (1 - Math.min(1, e * 4)) - speed) * Math.min(1, dt * (clock ? 5 : 2.5));
       if (!still.matches) travel += speed * dt + (e < 0.05 ? scrolled * 0.5 : 0);
 
+      drone(paused.current || e > 0.3 ? null : speed, Math.abs(scrolled) / Math.max(dt, 0.008), dt, clock > 1500 && clock < 4200);
       el.style.setProperty("--e", e.toFixed(4));
       el.style.setProperty("--w", `${(-travel * 0.75) % 360}deg`);
       el.style.setProperty("--far", `${(((travel * 0.12) % TILE) + TILE) % TILE}px`);

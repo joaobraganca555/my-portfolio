@@ -44,7 +44,7 @@ main .btn:active { scale: 0.97; }
 /* ---------- The drive ---------- */
 .drive { position: relative; height: 860vh; }
 .anchor { position: absolute; }
-.stage { position: sticky; top: 0; height: 100svh; overflow: hidden; isolation: isolate; color: var(--ink); --roof: 0; --glass: 0; --hard: 0; transition: color 0.5s, --roof 1.3s var(--out), --glass 0.9s var(--out), --hard 1.4s var(--out), --open 0.7s ease-in-out; }
+.stage { position: sticky; top: 0; height: 100svh; overflow: hidden; isolation: isolate; color: var(--ink); --roof: 0; --glass: 0; --hard: 0; transition: color 0.5s, --roof 1.3s var(--out), --glass 0.9s var(--out), --hard 1.4s var(--out), --open 1.2s cubic-bezier(0.3, 0.1, 0.6, 1); }
 .stage[data-open="true"]:not([data-scene="1"], [data-painting="true"]) { --open: 1; }
 .stage[data-scene="6"] { --roof: 1; --glass: 1; }
 .stage[data-scene="4"] { color: #fff; }
