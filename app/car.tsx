@@ -149,7 +149,7 @@ export default function Car({ children, label }: { children?: ReactNode; label: 
         </Part>
 
         <Part y={196}>
-          <path d="M516 209 L590 157 L676 107 Q780 95 882 96 L858 204 Z" className="window" />
+          <path d="M516 209 L590 157 L676 107 Q780 95 882 96 L858 204 Z" className="window door-glass" />
           <path d="M500 209 C484 217 468 233 467 260 L470 393 L842 393 Q856 388 862 340 L870 280 Q873 230 858 203 Z" className="paint" />
           <path d="M467 252 L870 241 Q868 222 858 203 L500 209 C484 217 468 233 467 252 Z" className="light" />
           <path d="M468 334 L863 326 Q856 388 842 393 L470 393 Z" className="dark" />

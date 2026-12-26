@@ -6,7 +6,7 @@ import Drive from "./drive";
 import Garage from "./garage";
 import { Book, Code, GitHub, LinkedIn, Mail } from "./icons";
 import Reveal from "./reveal";
-import Snow from "./snow";
+import Weather from "./weather";
 
 const tools = ["React", "Angular", "TypeScript", "Node.js", "AWS", "Terraform", "GraphQL", "Python"];
 const boxes = [
@@ -21,7 +21,7 @@ export default function Home({ lang }: { lang: Lang }) {
     <>
       <nav className="nav" aria-label={t.sections}>
         {Object.entries(t.nav).map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
-        <a className="lang" href={t.other.href} hrefLang={t.other.label.toLowerCase()} aria-label={`${t.other.label}: ${t.other.name}`}>{t.other.label}</a>
+        <a className="lang" href={t.other.href} hrefLang={t.other.label === "PT" ? "pt-PT" : "en-GB"} aria-label={`${t.other.label}: ${t.other.name}`}>{t.other.label}</a>
       </nav>
 
       <main>
@@ -33,7 +33,7 @@ export default function Home({ lang }: { lang: Lang }) {
           </ul>
         </section>
 
-        <Reveal id="projects" className="projects">
+        <Reveal id="projects" sound="doors" className="projects">
           <h2>{t.projects.title}</h2>
           <Garage t={t.projects} />
         </Reveal>
@@ -53,12 +53,12 @@ export default function Home({ lang }: { lang: Lang }) {
           </div>
         </Reveal>
 
-        <Reveal id="life" className="life">
+        <Reveal id="life" sound="coffee" className="life">
           <h2>{t.life.title}</h2>
           <Coffee label={t.life.coffee} />
         </Reveal>
 
-        <Reveal id="contact" className="contact">
+        <Reveal id="contact" sound="lights" className="contact">
           <div className="stars" />
           <div className="beam" />
           <div className="contact-text">
@@ -71,7 +71,7 @@ export default function Home({ lang }: { lang: Lang }) {
           </div>
           <div className="car-wrap"><Car label={t.contact.car} /></div>
           <div className="road" />
-          <Snow />
+          <Weather />
         </Reveal>
       </main>
     </>

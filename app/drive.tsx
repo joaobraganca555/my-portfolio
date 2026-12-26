@@ -3,9 +3,10 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Car from "./car";
 import { years, type Content } from "./content";
-import { Flake, Mail, Pause, Play, Spray, Sun } from "./icons";
-import Painter from "./painter";
-import Snow from "./snow";
+import { Blossom, Flake, Leaf, Mail, Pause, Play, Speaker, Spray, Sun } from "./icons";
+import Booth from "./booth";
+import { clicks, engine, hiss, shutter, toggleSound, windowMotor } from "./sound";
+import Weather from "./weather";
 
 // Scene boundaries, in viewport heights scrolled.
 const starts = [0, 0.45, 1.9, 3.1, 4.2, 5.3, 6.4, 7.6];
@@ -14,13 +15,20 @@ const TILE = 1600;
 // [paint, panel gap colour]. The first is João's own car.
 const paints = [["#11141d", "#56627f"], ["#dfe3e5", "#5b6166"], ["#c81e1e", "#4d0808"], ["#f4c20d", "#6b5300"], ["#17594a", "#7fc4b0"], ["#5b3f8c", "#c0a8ea"]];
 
-// Respray timeline in ms: walk up to the nose, spray to the tail, walk off.
-const WALK_IN = 1000, SPRAYED = 4600, GONE = 5500;
-const REACH = 225; // how far ahead of the painter the paint lands
+// Respray timeline in ms, matching the booth in globals.css: the colour changes behind the closed door.
+const PAINTED = 2800, GONE = 5600;
 const mix = (a: number, b: number, t: number) => a + (b - a) * Math.min(1, Math.max(0, t));
 
 const noStore = () => () => {};
-const seasonNow = () => ([4, 5, 6, 7, 8, 9].includes(new Date().getMonth() + 1) ? "summer" : "winter");
+const seasons = ["spring", "summer", "autumn", "winter"] as const;
+type Season = (typeof seasons)[number];
+const seasonIcons = { spring: <Blossom />, summer: <Sun />, autumn: <Leaf />, winter: <Flake /> };
+// The season in Porto today, from the usual equinox and solstice dates.
+const seasonNow = (): Season => {
+  const now = new Date();
+  const day = (now.getMonth() + 1) * 100 + now.getDate();
+  return day < 320 || day >= 1221 ? "winter" : day < 621 ? "spring" : day < 922 ? "summer" : "autumn";
+};
 
 const pines = Array.from({ length: 26 }, (_, i) => {
   const x = (i * 137 + (i % 5) * 41) % TILE;
@@ -49,9 +57,12 @@ export default function Drive({ t }: { t: Content["drive"] }) {
   const [scene, setScene] = useState(0);
   const [stopped, setStopped] = useState(false);
   const [spray, setSpray] = useState(0);
-  const today = useSyncExternalStore(noStore, seasonNow, () => "summer");
-  const [picked, setPicked] = useState<string | null>(null);
+  const today = useSyncExternalStore<Season>(noStore, seasonNow, () => "summer");
+  const [picked, setPicked] = useState<Season | null>(null);
   const season = picked ?? today;
+  const nextSeason = seasons[(seasons.indexOf(season) + 1) % seasons.length];
+  const [open, setOpen] = useState(false);
+  const openTimer = useRef(0);
   const [next, setNext] = useState<number | null>(null);
   const paused = useRef(false);
   const painting = useRef(0); // start time of the respray, 0 when idle
@@ -66,13 +77,42 @@ export default function Drive({ t }: { t: Content["drive"] }) {
     html.style.setProperty("--gap", paints[spray][1]);
   }, [season, spray]);
 
+  // The glass is already down in summer, except at the last stop.
+  const winding = open && next === null && scene !== 1 && (season !== "summer" || scene === 6);
+  const wound = useRef(false);
+  useEffect(() => {
+    if (wound.current !== winding) windowMotor(winding);
+    wound.current = winding;
+  }, [winding]);
+
+  // Speeding up through NOS.
+  useEffect(() => { if (scene === 3 && !paused.current) engine("boost"); }, [scene]);
+
+  const [sound, setSound] = useState(false);
+
+  // Point at the door window (or tap it) and João winds it down.
+  function notice(ev: React.PointerEvent) {
+    const box = root.current!.querySelector(".driver")!.getBoundingClientRect();
+    const near = 0.45 * box.width;
+    const close = ev.clientX > box.left - near && ev.clientX < box.right + near && ev.clientY > box.top - near && ev.clientY < box.bottom + near / 2;
+    if (ev.pointerType === "mouse") return setOpen(close);
+    if (!close || ev.type !== "pointerdown") return;
+    setOpen(true);
+    clearTimeout(openTimer.current);
+    openTimer.current = window.setTimeout(() => setOpen(false), 2800);
+  }
+
   function respray() {
     if (painting.current) return;
     const to = (spray + 1) % paints.length;
     if (apart.current > 0.05 || matchMedia("(prefers-reduced-motion: reduce)").matches) return setSpray(to);
     painting.current = performance.now();
     setNext(to);
-    setTimeout(() => setSpray(to), SPRAYED);
+    root.current!.style.setProperty("--away", String(Math.ceil((innerWidth / 2 / root.current!.querySelector(".car")!.clientWidth) * 1390 + 850)));
+    shutter(1);
+    hiss(1.75, 2);
+    shutter(3.9);
+    setTimeout(() => setSpray(to), PAINTED);
     setTimeout(() => { painting.current = 0; setNext(null); }, GONE);
   }
 
@@ -99,19 +139,10 @@ export default function Drive({ t }: { t: Content["drive"] }) {
       const eased = wanted * wanted * (3 - 2 * wanted);
       e = still.matches ? eased : e + (eased - e) * Math.min(1, dt * 9);
 
+      if ((e > 0.12) !== (apart.current > 0.12)) clicks();
       apart.current = e;
 
       const clock = painting.current ? now - painting.current : 0;
-      if (clock) {
-        const x = clock < WALK_IN ? mix(-620, 60 - REACH, clock / WALK_IN)
-          : clock < SPRAYED ? mix(60 - REACH, 1430 - REACH, (clock - WALK_IN) / (SPRAYED - WALK_IN))
-          : mix(1430 - REACH, 2000, (clock - SPRAYED) / (GONE - SPRAYED));
-        el.style.setProperty("--px", `${x.toFixed(1)}px`);
-        const coat = el.querySelector("#coat")!;
-        coat.setAttribute("x1", String(x + REACH - 45));
-        coat.setAttribute("x2", String(x + REACH + 25));
-      }
-
       const cruise = still.matches || paused.current || clock ? 0 : s === 3 ? 1500 : 420;
       speed += (cruise * (1 - Math.min(1, e * 4)) - speed) * Math.min(1, dt * (clock ? 5 : 2.5));
       if (!still.matches) travel += speed * dt + (e < 0.05 ? scrolled * 0.5 : 0);
@@ -148,6 +179,10 @@ export default function Drive({ t }: { t: Content["drive"] }) {
         className="stage"
         data-scene={scene}
         data-stopped={stopped}
+        data-open={open}
+        onPointerMove={notice}
+        onPointerDown={notice}
+        onPointerLeave={(ev) => ev.pointerType === "mouse" && setOpen(false)}
         data-painting={next !== null}
         style={next === null ? undefined : ({ "--next": paints[next][0] } as React.CSSProperties)}
       >
@@ -196,11 +231,7 @@ export default function Drive({ t }: { t: Content["drive"] }) {
 
         <div className="car-wrap">
           <Car label={t.car}>
-            <linearGradient id="coat" gradientUnits="userSpaceOnUse" x1="-60" x2="0" y1="0" y2="0">
-              <stop offset="0" style={{ stopColor: "var(--next, var(--car))" }} />
-              <stop offset="1" style={{ stopColor: "var(--car)" }} />
-            </linearGradient>
-            {next !== null && <Painter />}
+            {next !== null && <Booth />}
             <g className="boxes" aria-hidden="true">
               {boxes.map(([x, y, w, h], i) => (
                 <g key={i} style={{ transitionDelay: `${0.25 + i * 0.12}s`, transformOrigin: `${x}px ${y}px` }}>
@@ -215,14 +246,15 @@ export default function Drive({ t }: { t: Content["drive"] }) {
           </Car>
         </div>
 
-        <Snow />
+        <Weather />
 
         <div className="controls">
-          <button type="button" onClick={() => setPicked(season === "winter" ? "summer" : "winter")}>
-            {season === "winter" ? <><Sun />{t.toSummer}</> : <><Flake />{t.toWinter}</>}
+          <button type="button" className="compact" aria-label={t.seasons[nextSeason]} onClick={() => setPicked(nextSeason)}>
+            {seasonIcons[nextSeason]}<span>{t.seasons[nextSeason]}</span>
           </button>
           <button type="button" onClick={respray} aria-disabled={next !== null}><Spray />{next === null ? t.respray : t.painting}</button>
-          <button type="button" onClick={() => setStopped((v) => !v)}>{stopped ? <><Play />{t.go}</> : <><Pause />{t.stop}</>}</button>
+          <button type="button" onClick={() => { engine(stopped ? "go" : "stop"); setStopped(!stopped); }}>{stopped ? <><Play />{t.go}</> : <><Pause />{t.stop}</>}</button>
+          <button type="button" className="sound compact" aria-pressed={sound} aria-label={t.sound} onClick={() => { toggleSound(!sound); setSound(!sound); }}><Speaker on={sound} /><span>{t.sound}</span></button>
         </div>
       </div>
     </div>

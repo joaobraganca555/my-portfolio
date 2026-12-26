@@ -14,7 +14,7 @@ export const metadataFor = (lang: Lang): Metadata => ({
   metadataBase: new URL("https://my-portfolio-one-kappa-69.vercel.app"),
   title: content[lang].title,
   description: content[lang].description,
-  alternates: { canonical: lang === "en" ? "/" : "/pt", languages: { en: "/", pt: "/pt" } },
+  alternates: { canonical: lang === "en" ? "/" : "/pt", languages: { "en-GB": "/", "pt-PT": "/pt" } },
 });
 
 /** Each language has its own root layout, so <html lang> is right for both. */
