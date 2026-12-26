@@ -64,8 +64,8 @@ export default function Home() {
             <Image
               src="/me.png"
               alt="Portrait of João Bragança"
-              width={502}
-              height={508}
+              width={1568}
+              height={2354}
               priority
               className="block w-full"
             />
