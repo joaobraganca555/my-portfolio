@@ -1,5 +1,7 @@
 // Every sound is generated here, so there are no audio files to download.
 // Nothing exists until the visitor turns sound on.
+import { renderEngine, type EngineKind } from "./engine";
+
 let ctx: AudioContext | null = null;
 let master: GainNode;
 let noise: AudioBuffer;
@@ -59,55 +61,29 @@ export function toggleSound(next: boolean) {
   master.gain.setTargetAtTime(on ? 0.8 : 0, ctx!.currentTime, 0.08);
 }
 
-/** A short burst of engine that always fades out; a constant drone gets tiring fast. */
-export function engine(kind: "go" | "stop" | "boost") {
+let stopEngine: (() => void) | null = null;
+
+/** Short takes that always end; a constant drone gets tiring fast. */
+export function engine(kind: EngineKind) {
   if (!on || !ctx) return;
-  const t = ctx.currentTime;
-  const [from, peak, to, rise, length] = { go: [32, 74, 52, 0.35, 1.3], stop: [56, 50, 24, 0.1, 0.9], boost: [50, 112, 84, 0.6, 1.5] }[kind];
-  const tone = ctx.createBiquadFilter(), gain = ctx.createGain();
-  tone.type = "lowpass";
-  tone.Q.value = 1;
-  tone.frequency.setValueAtTime(from * 5, t);
-  tone.frequency.linearRampToValueAtTime(peak * 6, t + rise);
-  tone.frequency.linearRampToValueAtTime(to * 4, t + length);
-  gain.gain.setValueAtTime(0, t);
-  gain.gain.linearRampToValueAtTime(0.13, t + Math.min(rise, 0.15));
-  gain.gain.setValueAtTime(0.13, t + rise);
-  gain.gain.linearRampToValueAtTime(0, t + length);
-  tone.connect(gain).connect(master);
-  [1, 1.012, 0.5].forEach((ratio, i) => {
-    const o = ctx!.createOscillator();
-    o.type = i < 2 ? "sawtooth" : "square";
-    o.frequency.setValueAtTime(from * ratio, t);
-    o.frequency.linearRampToValueAtTime(peak * ratio, t + rise);
-    o.frequency.linearRampToValueAtTime(to * ratio, t + length);
-    o.connect(tone);
-    o.start(t);
-    o.stop(t + length);
-  });
-  if (kind === "boost") {
-    const air = hush(t, 1.5, "bandpass", 700, 0.5).gain;
-    air.setValueAtTime(0, t);
-    air.linearRampToValueAtTime(0.14, t + 0.45);
-    air.linearRampToValueAtTime(0, t + 1.4);
-  }
+  stopEngine?.();
+  const data = renderEngine(kind, ctx.sampleRate);
+  const buffer = ctx.createBuffer(1, data.length, ctx.sampleRate), src = ctx.createBufferSource(), gain = ctx.createGain();
+  buffer.copyToChannel(data, 0);
+  src.buffer = buffer;
+  gain.gain.value = kind === "boost" ? 0.3 : 0.4;
+  src.connect(gain).connect(master);
+  src.start();
+  stopEngine = () => gain.gain.setTargetAtTime(0, ctx!.currentTime, 0.04);
 }
 
-/** Headlights: the switch clunks, then a small warm chime as the beam settles. */
+/** Headlight stalk: click, click. */
 export function lights(delay = 0) {
   if (!on || !ctx) return;
-  const at = ctx.currentTime + delay;
-  hit(at, 0.5, 1500, 0.035);
-  hit(at + 0.07, 0.35, 420, 0.06);
-  [392, 587].forEach((freq, i) => {
-    const o = ctx!.createOscillator(), g = ctx!.createGain(), start = at + 0.18 + i * 0.13;
-    o.frequency.value = freq;
-    g.gain.setValueAtTime(0, start);
-    g.gain.linearRampToValueAtTime(0.09, start + 0.03);
-    g.gain.exponentialRampToValueAtTime(0.0005, start + 0.9);
-    o.connect(g).connect(master);
-    o.start(start);
-    o.stop(start + 0.95);
+  [0, 0.17].forEach((d, i) => {
+    const at = ctx!.currentTime + delay + d;
+    hit(at, 0.9, i ? 2100 : 2600, 0.012);
+    hit(at + 0.004, 0.6, i ? 620 : 760, 0.028);
   });
 }
 
