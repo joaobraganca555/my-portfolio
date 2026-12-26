@@ -12,7 +12,7 @@ const archivo = Archivo({
 });
 
 export const metadataFor = (lang: Lang): Metadata => ({
-  metadataBase: new URL("https://my-portfolio-one-kappa-69.vercel.app"),
+  metadataBase: new URL("https://joaobraganca.dev"),
   title: content[lang].title,
   description: content[lang].description,
   alternates: { canonical: lang === "en" ? "/" : "/pt", languages: showPortuguese ? { "en-GB": "/", "pt-PT": "/pt" } : undefined },
