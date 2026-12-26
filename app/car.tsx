@@ -15,18 +15,20 @@ function Wheel({ cx, cy }: { cx: number; cy: number }) {
       <circle r="93" fill="#1c1d20" />
       <circle r="80" fill="none" stroke="#33353a" strokeWidth="3" />
       <g className="spin">
-        <circle r="68" fill="#2a2c30" />
-        {Array.from({ length: 16 }, (_, i) => (
-          <path key={i} d="M-4 -20 L-3.4 -62 H3.4 L4 -20 Z" fill="#d9dde0" transform={`rotate(${i * 22.5})`} />
+        <circle r="68" fill="#24262a" />
+        {Array.from({ length: 20 }, (_, i) => (
+          <path key={i} d="M-3.6 -34 L-4.4 -56 Q0 -63 4.4 -56 L3.6 -34 Z" fill="#dfe3e6" transform={`rotate(${i * 18})`} />
         ))}
-        <circle r="65" fill="none" stroke="#e9ecee" strokeWidth="6" />
-        <circle r="59" fill="none" stroke="#8d9397" strokeWidth="1.5" />
-        <circle r="26" fill="#cfd4d7" />
+        <circle r="65" fill="none" stroke="#e4e8ea" strokeWidth="7" />
+        <circle r="60.5" fill="none" stroke="#8d9397" strokeWidth="1.5" />
+        <circle r="38" fill="#d3d8db" />
+        <circle r="38" fill="none" stroke="#a9b0b4" strokeWidth="1.5" />
         {Array.from({ length: 5 }, (_, i) => (
-          <circle key={i} cy="-18" r="3.6" fill="#3a3d42" transform={`rotate(${i * 72})`} />
+          <circle key={i} cy="-24" r="4.6" fill="#3a3d42" transform={`rotate(${i * 72})`} />
         ))}
-        <circle r="10" fill="#1c1d20" />
-        <path d="M0 -7 A7 7 0 0 1 7 0 H0 Z M0 7 A7 7 0 0 1 -7 0 H0 Z" fill="#e9ecee" />
+        <circle r="12.5" fill="#17181a" />
+        <circle r="9" fill="#f3f5f6" />
+        <path d="M0 -9 A9 9 0 0 1 9 0 H0 Z M0 9 A9 9 0 0 1 -9 0 H0 Z" fill="#2f7fd0" />
       </g>
     </g>
   );
@@ -45,7 +47,12 @@ function Driver() {
       <circle cx="771" cy="139" r="7" fill="#ffffff30" stroke="#e9ecee" strokeWidth="2.2" />
       <path d="M778 138 L804 141" stroke="#e9ecee" strokeWidth="2.2" />
       <path className="summer-only" d="M763 133 H779 Q780 146 771 147 Q763 146 763 133 Z" fill="#101113" />
-      <g className="winter-only">
+      <g className="grad">
+        <path d="M762 122 Q788 112 816 122 L814 134 Q788 126 764 134 Z" fill="#26282c" />
+        <path d="M742 114 L790 101 L840 113 L792 127 Z" fill="#17181a" />
+        <path d="M791 113 L834 116 V138" fill="none" stroke="#f4c20d" strokeWidth="3" />
+      </g>
+      <g className="winter-only beanie">
         <path d="M758 127 Q756 96 787 94 Q817 95 818 129 Z" fill="#e3a11f" />
         <path d="M755 121 Q788 113 820 124 L820 135 Q788 125 756 133 Z" fill="#b87a0c" />
         <path d="M768 182 Q788 192 810 180 L814 196 Q790 208 766 197 Z" fill="#e3a11f" />
@@ -156,18 +163,18 @@ export default function Car({ children, label }: { children?: ReactNode; label: 
         </Part>
 
         <Part y={104}>
-          <path d="M358 397 L1002 395 L1000 437 Q960 441 900 433 Q680 425 560 434 Q460 440 360 439 Z" className="paint" />
-          <path d="M360 418 Q680 404 1001 416 L1000 437 Q960 441 900 433 Q680 425 560 434 Q460 440 360 439 Z" className="dark" />
+          <path d="M358 397 L1002 395 L1000 437 Q960 441 900 433 Q680 425 560 434 Q460 440 360 439 Z" className="plastic" />
+          <path d="M360 418 Q680 404 1001 416 L1000 437 Q960 441 900 433 Q680 425 560 434 Q460 440 360 439 Z" className="plastic-low" />
           <circle cx="484" cy="412" r="8" className="seam" /><circle cx="886" cy="410" r="8" className="seam" />
         </Part>
         <Part x={-90} y={120} r={-4}>
           <path d="M82 316 L173 314 Q144 340 142 398 L146 428 L138 432 L100 421 Q86 412 82 380 L78 354 L68 350 V336 L74 326 Q76 318 82 316 Z" className="paint" />
-          <path d="M80 366 L144 370 L146 428 L138 432 L100 421 Q86 412 82 380 Z" className="dark" />
+          <path d="M80 366 L144 370 L146 428 L138 432 L100 421 Q86 412 82 380 Z" className="plastic" />
           <path d="M70 335 L156 334 Q150 342 147 352 L70 351 Q67 343 70 335 Z" className="trim" />
         </Part>
         <Part x={100} y={120} r={4}>
           <path d="M1178 309 L1388 303 L1406 312 L1408 330 L1398 346 L1394 372 Q1388 388 1360 396 Q1300 412 1224 419 A108 108 0 0 0 1178 309 Z" className="paint" />
-          <path d="M1220 370 L1395 362 Q1394 386 1360 396 Q1300 412 1224 419 Q1228 392 1220 370 Z" className="dark" />
+          <path d="M1220 370 L1395 362 Q1394 386 1360 396 Q1300 412 1224 419 Q1228 392 1220 370 Z" className="plastic" />
           <path d="M1202 317 L1407 312 L1408 329 L1214 335 Z" className="trim" />
         </Part>
       </g>

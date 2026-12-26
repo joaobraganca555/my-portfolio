@@ -1,6 +1,6 @@
-export default function Coffee() {
+export default function Coffee({ label }: { label: string }) {
   return (
-    <svg viewBox="0 0 620 401" className="coffee" role="img" aria-label="An espresso machine pouring a coffee next to a grinder">
+    <svg viewBox="0 0 620 401" className="coffee" role="img" aria-label={label}>
       <path d="M0 397 H620" stroke="#17181a" strokeWidth="8" />
       <path d="M84 150 H276 V360 H84 Z" fill="#a9b0b4" />
       <path d="M84 150 H276 V196 H84 Z" fill="#8d9599" />

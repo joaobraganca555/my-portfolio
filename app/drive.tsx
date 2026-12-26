@@ -2,51 +2,17 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Car from "./car";
+import { years, type Content } from "./content";
+import { Flake, Mail, Pause, Play, Spray, Sun } from "./icons";
 import Painter from "./painter";
 import Snow from "./snow";
 
 // Scene boundaries, in viewport heights scrolled.
-const starts = [0, 0.45, 1.9, 3.1, 4.2, 5.5, 6.7];
+const starts = [0, 0.45, 1.9, 3.1, 4.2, 5.3, 6.4, 7.6];
 const END = starts.length - 1;
 const TILE = 1600;
 // [paint, panel gap colour]. The first is João's own car.
-const paints = [["#101b36", "#5f78a8"], ["#dfe3e5", "#5b6166"], ["#c81e1e", "#4d0808"], ["#f4c20d", "#6b5300"], ["#17594a", "#7fc4b0"], ["#5b3f8c", "#c0a8ea"]];
-
-// Oldest first: the car drives forward in time. `from`/`to` drive the odometer.
-const career = [
-  {
-    id: "degree", tab: "Degree", from: 2019, to: 2022,
-    role: "Software Engineering degree",
-    place: "ESTG, Polytechnic of Porto",
-    dates: "September 2019 to August 2022",
-    text: "Three years learning how software is built. Before the last one was over, I already had my first developer job.",
-    with: "",
-  },
-  {
-    id: "nos", tab: "NOS", from: 2022, to: 2022,
-    role: "Full Stack Developer",
-    place: "NOS",
-    dates: "March to September 2022",
-    text: "I replaced processes that lived in Access and VBA with a proper web application, and pushed the team towards automated testing and deployment. Releases went from up to an hour to about ten minutes.",
-    with: "Angular, Node.js, SQL, Jenkins",
-  },
-  {
-    id: "deus", tab: "DEUS", from: 2022, to: 2025,
-    role: "Frontend Developer",
-    place: "DEUS: human(ity)-centered AI",
-    dates: "September 2022 to July 2025",
-    text: "I led the front end of a platform that monitors influencer content: dashboards, search, and boxes drawn over what the AI detected. I also prototyped new AI features, built shared components and ran releases, while finishing my master\u2019s.",
-    with: "React, TypeScript, React Query, MUI, Azure",
-  },
-  {
-    id: "bmw", tab: "BMW", from: 2025, to: 0, // 0: this year
-    role: "Full Stack Developer",
-    place: "Critical TechWorks, for BMW Group",
-    dates: "July 2025 to today",
-    text: "I work on the software behind BMW Group car sales, including pricing and discounts. I build the screens, the APIs and services under them and the cloud they run on, and I help fix things when production needs it.",
-    with: "Angular, GraphQL, AWS, Terraform",
-  },
-];
+const paints = [["#11141d", "#56627f"], ["#dfe3e5", "#5b6166"], ["#c81e1e", "#4d0808"], ["#f4c20d", "#6b5300"], ["#17594a", "#7fc4b0"], ["#5b3f8c", "#c0a8ea"]];
 
 // Respray timeline in ms: walk up to the nose, spray to the tail, walk off.
 const WALK_IN = 1000, SPRAYED = 4600, GONE = 5500;
@@ -70,15 +36,15 @@ function Layer({ className, d }: { className: string; d: string }) {
   );
 }
 
-const boxes: [string, number, number, number, number][] = [
-  ["driver", 742, 88, 98, 112],
-  ["front wheel", 150, 290, 200, 196],
-  ["back wheel", 1018, 290, 200, 196],
-  ["mirror", 530, 154, 64, 62],
-  ["tail lamp", 1332, 220, 66, 74],
+const boxes = [
+  [742, 88, 98, 112],
+  [150, 290, 200, 196],
+  [1018, 290, 200, 196],
+  [530, 154, 64, 62],
+  [1332, 220, 66, 74],
 ];
 
-export default function Drive() {
+export default function Drive({ t }: { t: Content["drive"] }) {
   const root = useRef<HTMLDivElement>(null);
   const [scene, setScene] = useState(0);
   const [stopped, setStopped] = useState(false);
@@ -135,19 +101,19 @@ export default function Drive() {
 
       apart.current = e;
 
-      const t = painting.current ? now - painting.current : 0;
-      if (t) {
-        const x = t < WALK_IN ? mix(-620, 60 - REACH, t / WALK_IN)
-          : t < SPRAYED ? mix(60 - REACH, 1430 - REACH, (t - WALK_IN) / (SPRAYED - WALK_IN))
-          : mix(1430 - REACH, 2000, (t - SPRAYED) / (GONE - SPRAYED));
+      const clock = painting.current ? now - painting.current : 0;
+      if (clock) {
+        const x = clock < WALK_IN ? mix(-620, 60 - REACH, clock / WALK_IN)
+          : clock < SPRAYED ? mix(60 - REACH, 1430 - REACH, (clock - WALK_IN) / (SPRAYED - WALK_IN))
+          : mix(1430 - REACH, 2000, (clock - SPRAYED) / (GONE - SPRAYED));
         el.style.setProperty("--px", `${x.toFixed(1)}px`);
         const coat = el.querySelector("#coat")!;
         coat.setAttribute("x1", String(x + REACH - 45));
         coat.setAttribute("x2", String(x + REACH + 25));
       }
 
-      const cruise = still.matches || paused.current || t ? 0 : s === 3 ? 1500 : 420;
-      speed += (cruise * (1 - Math.min(1, e * 4)) - speed) * Math.min(1, dt * (t ? 5 : 2.5));
+      const cruise = still.matches || paused.current || clock ? 0 : s === 3 ? 1500 : 420;
+      speed += (cruise * (1 - Math.min(1, e * 4)) - speed) * Math.min(1, dt * (clock ? 5 : 2.5));
       if (!still.matches) travel += speed * dt + (e < 0.05 ? scrolled * 0.5 : 0);
 
       el.style.setProperty("--e", e.toFixed(4));
@@ -158,7 +124,7 @@ export default function Drive() {
       el.style.setProperty("--bob", still.matches ? "0px" : `${Math.sin(travel / 95) * Math.min(3, speed / 180)}px`);
 
       // Odometer: hold each year, then roll into the next one.
-      const stop = career[Math.max(0, s - 2)];
+      const stop = years[Math.max(0, s - 2)];
       const year = s < 2 ? stop.from : mix(stop.from, stop.to || new Date().getFullYear(), (local - 0.1) / 0.75);
       const whole = Math.floor(year);
       const roll = Math.max(0, (year - whole - 0.55) / 0.45);
@@ -177,7 +143,7 @@ export default function Drive() {
   return (
     <div ref={root} id="top" className="drive">
       <span id="career" className="anchor" style={{ top: `${starts[2] * 100 + 6}vh` }} />
-      {career.map((c, i) => <span key={c.id} id={c.id} className="anchor" style={{ top: `${starts[i + 2] * 100 + 6}vh` }} />)}
+      {years.map((c, i) => <span key={c.id} id={c.id} className="anchor" style={{ top: `${starts[i + 2] * 100 + 6}vh` }} />)}
       <div
         className="stage"
         data-scene={scene}
@@ -185,7 +151,7 @@ export default function Drive() {
         data-painting={next !== null}
         style={next === null ? undefined : ({ "--next": paints[next][0] } as React.CSSProperties)}
       >
-        {[0, 1, 2, 3, 4].map((i) => <div key={i} className={`sky sky-${i}`} />)}
+        {[0, 1, 2, 3, 4, 5].map((i) => <div key={i} className={`sky sky-${i}`} data-on={i === 0 || scene > i} />)}
         <div className="sun" />
         <Layer className="hills" d="M0 240 V150 C130 60 260 50 400 130 C520 196 610 60 760 40 C920 20 1010 150 1140 140 C1290 126 1330 70 1420 80 C1510 90 1550 130 1600 150 V240 Z" />
         <Layer className="pines" d={pines} />
@@ -194,13 +160,13 @@ export default function Drive() {
         <header className="scene hello" {...on(0)}>
           <h1><span><i>João</i></span><span><i>Bragança</i></span></h1>
           <div className="line">
-            <p>Software engineer in Porto. I make complicated things easy to drive.</p>
-            <a className="btn" href="mailto:joaobraganca555@gmail.com">Email me</a>
+            <p>{t.intro}</p>
+            <a className="btn" href="mailto:joaobraganca555@gmail.com"><Mail />{t.email}</a>
           </div>
         </header>
 
         <section className="scene" {...on(1)}>
-          <h2><span><i>I like knowing</i></span><span><i>how things work</i></span></h2>
+          <h2><span><i>{t.curious[0]}</i></span><span><i>{t.curious[1]}</i></span></h2>
         </section>
 
         <div className="odometer" data-on={scene >= 2} aria-hidden="true">
@@ -209,32 +175,40 @@ export default function Drive() {
           ))}
         </div>
 
-        <h2 className="sr-only">My career so far</h2>
-        {career.map((c, i) => (
-          <section key={c.place} className="scene stop" {...on(i + 2)}>
+        <h2 className="sr-only">{t.careerTitle}</h2>
+        {t.career.map((c, i) => (
+          <section key={c.tab} className="scene stop" {...on(i + 2)}>
             <h3>{c.role}</h3>
             <p className="place">{c.place}</p>
             <p className="dates">{c.dates}</p>
             <p>{c.text}</p>
-            <p className="with">{c.with}</p>
+            {c.with && <p className="with">{c.with}</p>}
           </section>
         ))}
 
         <div className="streaks" aria-hidden="true">{[0, 1, 2, 3, 4, 5].map((i) => <i key={i} />)}</div>
 
+        <nav className="route" data-on={scene >= 2} aria-label={t.stops}>
+          {years.map((c, i) => (
+            <a key={c.id} href={`#${c.id}`} aria-current={scene === i + 2 ? "step" : undefined}><b>{c.from}</b> {t.career[i].tab}</a>
+          ))}
+        </nav>
+
         <div className="car-wrap">
-          <Car label="Illustration of a BMW E36 Cabrio driving, with João at the wheel">
+          <Car label={t.car}>
             <linearGradient id="coat" gradientUnits="userSpaceOnUse" x1="-60" x2="0" y1="0" y2="0">
               <stop offset="0" style={{ stopColor: "var(--next, var(--car))" }} />
               <stop offset="1" style={{ stopColor: "var(--car)" }} />
             </linearGradient>
             {next !== null && <Painter />}
             <g className="boxes" aria-hidden="true">
-              {boxes.map(([name, x, y, w, h], i) => (
-                <g key={name} style={{ transitionDelay: `${0.25 + i * 0.12}s`, transformOrigin: `${x}px ${y}px` }}>
+              {boxes.map(([x, y, w, h], i) => (
+                <g key={i} style={{ transitionDelay: `${0.25 + i * 0.12}s`, transformOrigin: `${x}px ${y}px` }}>
                   <rect x={x} y={y} width={w} height={h} className="det" />
-                  <rect x={x - 2.5} y={y - 30} width={name.length * 13 + 18} height="30" className="det-tag" />
-                  <text x={x + 7} y={y - 8}>{name}</text>
+                  <g className="tag">
+                    <rect x={x - 2.5} y={y - 34} width={t.boxes[i].length * 15 + 20} height="34" className="det-tag" />
+                    <text x={x + 7} y={y - 8}>{t.boxes[i]}</text>
+                  </g>
                 </g>
               ))}
             </g>
@@ -243,18 +217,12 @@ export default function Drive() {
 
         <Snow />
 
-        <nav className="route" data-on={scene >= 2} aria-label="Career stops">
-          {career.map((c, i) => (
-            <a key={c.id} href={`#${c.id}`} aria-current={scene === i + 2 ? "step" : undefined}><b>{c.from}</b> {c.tab}</a>
-          ))}
-        </nav>
-
         <div className="controls">
           <button type="button" onClick={() => setPicked(season === "winter" ? "summer" : "winter")}>
-            {season === "winter" ? "Go to summer" : "Go to winter"}
+            {season === "winter" ? <><Sun />{t.toSummer}</> : <><Flake />{t.toWinter}</>}
           </button>
-          <button type="button" onClick={respray} aria-disabled={next !== null}>{next === null ? "Respray" : "Painting"}</button>
-          <button type="button" onClick={() => setStopped((v) => !v)}>{stopped ? "Drive" : "Pull over"}</button>
+          <button type="button" onClick={respray} aria-disabled={next !== null}><Spray />{next === null ? t.respray : t.painting}</button>
+          <button type="button" onClick={() => setStopped((v) => !v)}>{stopped ? <><Play />{t.go}</> : <><Pause />{t.stop}</>}</button>
         </div>
       </div>
     </div>
