@@ -1,26 +1,121 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --tile: #f2f4f8;
+  --cobalt: #1f3fbf;
+  --deep: #0b1659;
+  --signal: #ff4b1f;
+  --ink: #0e1233;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-tile: var(--tile);
+  --color-cobalt: var(--cobalt);
+  --color-deep: var(--deep);
+  --color-signal: var(--signal);
+  --color-ink: var(--ink);
+  --font-sans: var(--font-bricolage);
+  --font-mono: var(--font-plex-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--tile);
+  color: var(--ink);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+}
+
+:focus-visible {
+  outline: 3px solid var(--signal);
+  outline-offset: 3px;
+}
+
+/* Detector: any .det element gets a labelled bounding box on hover/focus. */
+.det {
+  position: relative;
+}
+.det::before {
+  content: attr(data-det);
+  position: absolute;
+  left: -2px;
+  bottom: 100%;
+  padding: 2px 6px;
+  background: var(--signal);
+  color: #fff;
+  font: 500 11px/1.4 var(--font-plex-mono), monospace;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+.det::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: 2px solid var(--signal);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+.det:hover::before,
+.det:hover::after,
+.det:focus-within::before,
+.det:focus-within::after {
+  opacity: 1;
+}
+
+/* Hero boxes draw themselves once on load. */
+.box {
+  position: absolute;
+  border: 2px solid var(--c, var(--signal));
+  animation: draw 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: var(--d, 0s);
+}
+.box span {
+  position: absolute;
+  left: -2px;
+  bottom: 100%;
+  padding: 2px 6px;
+  background: var(--c, var(--signal));
+  color: #fff;
+  font: 500 11px/1.4 var(--font-plex-mono), monospace;
+  white-space: nowrap;
+}
+@keyframes draw {
+  from {
+    clip-path: inset(0 100% 100% 0);
+    opacity: 0;
+  }
+  to {
+    clip-path: inset(-30px -30px -30px -30px);
+    opacity: 1;
+  }
+}
+
+/* Azulejo: a repeating four-petal tile in two blues. */
+.azulejo {
+  background-color: var(--cobalt);
+  background-image:
+    radial-gradient(circle at 50% 0, transparent 0 22%, rgb(255 255 255 / 0.16) 23% 26%, transparent 27%),
+    radial-gradient(circle at 50% 100%, transparent 0 22%, rgb(255 255 255 / 0.16) 23% 26%, transparent 27%),
+    radial-gradient(circle at 0 50%, transparent 0 22%, rgb(255 255 255 / 0.16) 23% 26%, transparent 27%),
+    radial-gradient(circle at 100% 50%, transparent 0 22%, rgb(255 255 255 / 0.16) 23% 26%, transparent 27%);
+  background-size: 72px 72px;
+}
+
+.name {
+  font-variation-settings: "wdth" 75;
+  letter-spacing: -0.03em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .box {
+    animation: none;
+  }
 }
