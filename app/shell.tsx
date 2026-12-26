@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Archivo } from "next/font/google";
 import type { ReactNode } from "react";
-import { content, type Lang } from "./content";
+import { content, showPortuguese, type Lang } from "./content";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -14,7 +14,7 @@ export const metadataFor = (lang: Lang): Metadata => ({
   metadataBase: new URL("https://my-portfolio-one-kappa-69.vercel.app"),
   title: content[lang].title,
   description: content[lang].description,
-  alternates: { canonical: lang === "en" ? "/" : "/pt", languages: { "en-GB": "/", "pt-PT": "/pt" } },
+  alternates: { canonical: lang === "en" ? "/" : "/pt", languages: showPortuguese ? { "en-GB": "/", "pt-PT": "/pt" } : undefined },
 });
 
 /** Each language has its own root layout, so <html lang> is right for both. */

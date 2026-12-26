@@ -1,5 +1,9 @@
 export type Lang = "en" | "pt";
 
+// Portuguese is hidden for now. To bring it back, set this to true: the menu button,
+// the search engine links and the /pt address all follow it.
+export const showPortuguese = false;
+
 // Odometer years per career stop. `to: 0` means this year.
 export const years = [
   { id: "degree", from: 2019, to: 2022 },
@@ -58,7 +62,7 @@ const en = {
     code: "View the code",
     items: [
       { name: "Explico-te Línguas", text: "A website for a private language tutor, with timetables, prices and a booking form.", with: "React, MUI, PocketBase" },
-      { name: "Smart lockers", text: "An app that lets people store and swap parcels using smart lockers. Built during my master’s.", with: "Angular, Docker, Kubernetes" },
+      { name: "Smart lockers", text: "An app that lets people store and swap parcels using smart lockers. A group project from my master’s.", with: "Angular, Docker, Kubernetes" },
       { name: "Bins that say when they’re full", text: "Sensors measure how full each bin is, so collection rounds can be planned around it.", with: "Angular, Arduino, C#" },
     ],
   },
@@ -127,7 +131,7 @@ const pt: Content = {
     code: "Ver o código",
     items: [
       { name: "Explico-te Línguas", text: "Um site de explicações de línguas, com horários, preços e formulário de marcação.", with: "React, MUI, PocketBase" },
-      { name: "Cacifos inteligentes", text: "Uma aplicação para guardar e trocar encomendas em cacifos inteligentes. Feita durante o mestrado.", with: "Angular, Docker, Kubernetes" },
+      { name: "Cacifos inteligentes", text: "Uma aplicação para guardar e trocar encomendas em cacifos inteligentes. Trabalho de grupo do mestrado.", with: "Angular, Docker, Kubernetes" },
       { name: "Contentores que avisam quando estão cheios", text: "Sensores medem o nível de cada contentor do lixo, para planear a recolha a partir daí.", with: "Angular, Arduino, C#" },
     ],
   },

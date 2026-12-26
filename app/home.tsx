@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Car from "./car";
 import Coffee from "./coffee";
-import { content, type Lang } from "./content";
+import { content, showPortuguese, type Lang } from "./content";
 import Drive from "./drive";
 import Garage from "./garage";
 import { Book, Code, GitHub, LinkedIn, Mail } from "./icons";
@@ -21,7 +21,7 @@ export default function Home({ lang }: { lang: Lang }) {
     <>
       <nav className="nav" aria-label={t.sections}>
         {Object.entries(t.nav).map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
-        <a className="lang" href={t.other.href} hrefLang={t.other.label === "PT" ? "pt-PT" : "en-GB"} aria-label={`${t.other.label}: ${t.other.name}`}>{t.other.label}</a>
+        {showPortuguese && <a className="lang" href={t.other.href} hrefLang={t.other.label === "PT" ? "pt-PT" : "en-GB"} aria-label={`${t.other.label}: ${t.other.name}`}>{t.other.label}</a>}
       </nav>
 
       <main>
