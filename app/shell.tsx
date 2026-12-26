@@ -12,7 +12,7 @@ const archivo = Archivo({
 });
 
 export const metadataFor = (lang: Lang): Metadata => ({
-  metadataBase: new URL("https://joaobraganca.dev"),
+  metadataBase: new URL("https://www.joaobraganca.dev"),
   title: content[lang].title,
   description: content[lang].description,
   alternates: { canonical: lang === "en" ? "/" : "/pt", languages: showPortuguese ? { "en-GB": "/", "pt-PT": "/pt" } : undefined },

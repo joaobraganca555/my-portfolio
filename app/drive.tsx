@@ -3,14 +3,15 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Car from "./car";
 import { years, type Content } from "./content";
-import { Blossom, Flake, Leaf, Mail, Pause, Play, Speaker, Spray, Sun } from "./icons";
+import { Blossom, Down, Flake, Leaf, Mail, Pause, Play, Speaker, Spray, Sun } from "./icons";
 import Booth from "./booth";
 import { drone, engine, hiss, parts, shutter, toggleSound, windowMotor } from "./sound";
 import Weather from "./weather";
 
 // Scene boundaries, in viewport heights scrolled.
-const starts = [0, 0.45, 1.9, 3.1, 4.2, 5.3, 6.4, 7.6];
+const starts = [0, 0.45, 1.9, 3.9, 5.2, 6.9, 8.3, 9.8];
 const END = starts.length - 1;
+const LENGTH = starts[END] + 1;
 const TILE = 1600;
 // [paint, panel gap colour]. The first is João's own car.
 const paints = [["#11141d", "#56627f"], ["#dfe3e5", "#5b6166"], ["#c81e1e", "#4d0808"], ["#f4c20d", "#6b5300"], ["#17594a", "#7fc4b0"], ["#5b3f8c", "#c0a8ea"]];
@@ -127,7 +128,8 @@ export default function Drive({ t }: { t: Content["drive"] }) {
       last = now;
       const scrolled = scrollY - prevY;
       prevY = scrollY;
-      const at = Math.max(0, scrollY - el.offsetTop) / innerHeight;
+      // Not innerHeight: on phones it changes as the browser bar hides, and the anchors don't.
+      const at = Math.max(0, scrollY - el.offsetTop) / (el.offsetHeight / LENGTH);
       if (at > starts[END] + 1.2) return drone(null, 0, dt, false);
 
       const s = Math.max(0, starts.findLastIndex((v, i) => i < END && at >= v));
@@ -159,14 +161,14 @@ export default function Drive({ t }: { t: Content["drive"] }) {
 
       // Odometer: hold each year, then roll into the next one.
       const stop = years[Math.max(0, s - 2)];
-      const year = s < 2 ? stop.from : mix(stop.from, stop.to || new Date().getFullYear(), (local - 0.1) / 0.75);
+      const year = s < 2 ? stop.from : mix(stop.from, stop.to || new Date().getFullYear(), (local - 0.22) / 0.6);
       const whole = Math.floor(year);
       const roll = Math.max(0, (year - whole - 0.55) / 0.45);
       const digits = [...String(whole)].map(Number);
       digits[3] += roll * roll * (3 - 2 * roll);
       if (digits[3] > 9) digits[2] += digits[3] - 9;
       el.querySelectorAll<HTMLElement>(".odometer i").forEach((d, i) => d.style.setProperty("--d", digits[i].toFixed(3)));
-      el.style.setProperty("--route", mix(0, 1, (at - starts[2]) / (starts[END] - starts[2])).toFixed(4));
+      el.style.setProperty("--route", mix(0, 1, (s - 2 + local) / years.length).toFixed(4));
     };
     raf = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(raf);
@@ -175,7 +177,9 @@ export default function Drive({ t }: { t: Content["drive"] }) {
   const on = (i: number) => ({ "data-on": scene === i });
 
   return (
-    <div ref={root} id="top" className="drive">
+    <div ref={root} id="top" className="drive" style={{ height: `${LENGTH * 100}vh` }}>
+      <span className="anchor" style={{ top: 0 }} />
+      <span className="anchor" style={{ top: `${(starts[1] + starts[2]) * 50}vh` }} />
       <span id="career" className="anchor" style={{ top: `${starts[2] * 100 + 6}vh` }} />
       {years.map((c, i) => <span key={c.id} id={c.id} className="anchor" style={{ top: `${starts[i + 2] * 100 + 6}vh` }} />)}
       <div
@@ -200,6 +204,7 @@ export default function Drive({ t }: { t: Content["drive"] }) {
           <div className="line">
             <p>{t.intro}</p>
             <a className="btn" href="mailto:joaobraganca555@gmail.com"><Mail />{t.email}</a>
+            <span className="hint"><Down />{t.scroll}</span>
           </div>
         </header>
 
@@ -213,7 +218,7 @@ export default function Drive({ t }: { t: Content["drive"] }) {
           ))}
         </div>
 
-        <h2 className="sr-only">{t.careerTitle}</h2>
+        <h2 className="career-title" data-on={scene >= 2}>{t.careerTitle}</h2>
         {t.career.map((c, i) => (
           <section key={c.tab} className="scene stop" {...on(i + 2)}>
             <h3>{c.role}</h3>
@@ -228,7 +233,7 @@ export default function Drive({ t }: { t: Content["drive"] }) {
 
         <nav className="route" data-on={scene >= 2} aria-label={t.stops}>
           {years.map((c, i) => (
-            <a key={c.id} href={`#${c.id}`} aria-current={scene === i + 2 ? "step" : undefined}><b>{c.from}</b> {t.career[i].tab}</a>
+            <a key={c.id} href={`#${c.id}`} aria-current={scene === i + 2 ? "step" : undefined}><b>{c.from}</b> <span>{t.career[i].tab}</span></a>
           ))}
         </nav>
 

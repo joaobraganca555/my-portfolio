@@ -23,14 +23,14 @@ const en = {
     intro: "Software engineer in Porto. I make complicated things easy to drive.",
     email: "Email me",
     curious: ["I like knowing", "how things work"],
-    careerTitle: "My career so far",
+    scroll: "Scroll to drive", careerTitle: "My career, year by year",
     stops: "Career stops",
     car: "Illustration of a BMW E36 Cabrio driving, with João at the wheel",
     boxes: ["driver", "front wheel", "back wheel", "mirror", "rear light"],
     seasons: { spring: "Spring", summer: "Summer", autumn: "Autumn", winter: "Winter" }, respray: "Respray", painting: "Painting", sound: "Sound", stop: "Pull over", go: "Drive",
     career: [
       {
-        tab: "Degree", role: "Software Engineering degree", place: "ESTG, Polytechnic of Porto", dates: "September 2019 to August 2022",
+        tab: "Degree", role: "Degree in Software Engineering", place: "ESTG, Polytechnic of Porto", dates: "September 2019 to August 2022",
         text: "Three years learning how software is built. Before the last one was over, I already had my first developer job.",
         with: "",
       },
@@ -45,8 +45,8 @@ const en = {
         with: "React, TypeScript, React Query, MUI, Azure",
       },
       {
-        tab: "Master’s", role: "Software Engineering master’s", place: "ESTG, Polytechnic of Porto", dates: "September 2022 to December 2024",
-        text: "I did it while working at DEUS. My thesis was a tool that analyses influencer videos, picking out the objects, logos, speech and text in them. It led to a paper published by Springer.",
+        tab: "Master’s", role: "Master’s in Software Engineering", place: "ESTG, Polytechnic of Porto", dates: "September 2022 to December 2024",
+        text: "I did it while working at DEUS. For my thesis, I built a tool that analyses influencer videos, picking out the objects, logos, speech and text in them. It led to a paper published by Springer.",
         with: "Python, YOLOv8, Whisper, microservices",
       },
       {
@@ -68,7 +68,7 @@ const en = {
   },
   research: {
     title: "I taught software to watch YouTube",
-    text: "My master’s thesis pulls meaning out of video: what is on screen, what is said, what is written. It scored 18 out of 20 and led to a paper published by Springer.",
+    text: "My master’s thesis analyses videos: what’s on screen, what’s said and what’s written. It scored 18 out of 20 and led to a paper published by Springer.",
     paper: "Read the paper", code: "View the code",
     alt: "João Bragança at a table, holding a pen and looking to the side",
     boxes: ["person", "glasses", "pen"],
@@ -92,7 +92,7 @@ const pt: Content = {
     intro: "Engenheiro de software no Porto. Pego em coisas complicadas e ponho-as a andar.",
     email: "Enviar email",
     curious: ["Gosto de saber como", "as coisas funcionam"],
-    careerTitle: "O meu percurso até agora",
+    scroll: "Desliza para arrancar", careerTitle: "O meu percurso, ano a ano",
     stops: "Paragens do percurso",
     car: "Ilustração de um BMW E36 Cabrio em andamento, com o João ao volante",
     boxes: ["condutor", "roda da frente", "roda de trás", "espelho", "farolim"],
