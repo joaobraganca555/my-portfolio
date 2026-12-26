@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Archivo } from "next/font/google";
 import type { ReactNode } from "react";
@@ -21,7 +22,10 @@ export const metadataFor = (lang: Lang): Metadata => ({
 export default function Shell({ lang, children }: { lang: string; children: ReactNode }) {
   return (
     <html lang={lang}>
-      <body className={`${archivo.variable} antialiased`}>{children}</body>
+      <body className={`${archivo.variable} antialiased`}>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
