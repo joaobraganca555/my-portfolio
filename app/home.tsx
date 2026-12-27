@@ -28,9 +28,12 @@ export default function Home({ lang }: { lang: Lang }) {
         <Drive t={t.drive} />
 
         <section className="tools" aria-label={t.tools}>
-          <ul>
-            {tools.map((name) => <li key={name}>{name}</li>)}
-          </ul>
+          {/* The second copy fills the gap the first leaves, so the loop has no seam. */}
+          {[false, true].map((copy) => (
+            <ul key={String(copy)} aria-hidden={copy || undefined}>
+              {tools.map((name) => <li key={name}>{name}</li>)}
+            </ul>
+          ))}
         </section>
 
         <Reveal id="projects" sound="doors" className="projects">
