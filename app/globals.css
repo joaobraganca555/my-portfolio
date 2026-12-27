@@ -260,16 +260,14 @@ main .route a:hover { text-decoration: underline; }
 .controls [aria-disabled="true"] { opacity: 0.65; cursor: default; }
 
 /* ---------- Tools ---------- */
-.tools { background: var(--ink); color: #fff; overflow: hidden; padding: clamp(3rem, 7vw, 6rem) 0; }
-.tools ul { display: flex; gap: 0 0.55em; width: max-content; padding-inline: var(--pad); font-size: clamp(3rem, 9vw, 8.5rem); font-weight: 800; font-stretch: 122%; letter-spacing: -0.03em; line-height: 1.1; }
+.tools { display: flex; background: var(--ink); color: #fff; overflow: hidden; padding: clamp(3rem, 7vw, 6rem) 0; }
+.tools ul { display: flex; flex: none; gap: 0 0.55em; padding-right: 0.55em; font-size: clamp(3rem, 9vw, 8.5rem); font-weight: 800; font-stretch: 122%; letter-spacing: -0.03em; line-height: 1.1; }
 .tools li:nth-child(3n + 1) { color: var(--yellow); }
 .tools li:nth-child(3n + 2) { color: #ff6a5e; }
 .tools li:nth-child(3n) { color: #8db8f5; }
-@supports (animation-timeline: view()) {
-  .tools ul { animation: slide linear both; animation-timeline: view(); }
-  @keyframes slide { from { transform: translateX(12vw); } to { transform: translateX(calc(-100% + 88vw)); } }
-}
-@supports not (animation-timeline: view()) { .tools ul { flex-wrap: wrap; width: auto; } }
+.tools ul { animation: slide 40s linear infinite; }
+.tools:hover ul { animation-play-state: paused; }
+@keyframes slide { to { transform: translateX(-100%); } }
 
 /* ---------- Projects: garage doors that roll up ---------- */
 .projects { padding: clamp(6rem, 8vw, 8rem) var(--pad); background: var(--yellow); }
@@ -356,7 +354,8 @@ main .btn.quiet { background: none; color: var(--ink); box-shadow: inset 0 0 0 2
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .streaks { display: none; }
-  .tools ul { flex-wrap: wrap; width: auto; }
+  .tools ul { flex: 1; flex-wrap: wrap; padding-inline: var(--pad); }
+  .tools ul[aria-hidden] { display: none; }
 }
 
 /* Small phones: keep the career text clear of the car. */
