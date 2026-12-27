@@ -4,6 +4,7 @@ import { Archivo } from "next/font/google";
 import type { ReactNode } from "react";
 import { content, showPortuguese, type Lang } from "./content";
 import "./globals.css";
+import Wink from "./wink";
 
 const archivo = Archivo({
   variable: "--font-archivo",
@@ -25,6 +26,7 @@ export default function Shell({ lang, children }: { lang: string; children: Reac
       <body className={`${archivo.variable} antialiased`}>
         {children}
         <Analytics />
+        <Wink />
       </body>
     </html>
   );
