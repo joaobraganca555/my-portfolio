@@ -70,7 +70,6 @@ html:not([data-season="winter"]) .winter-only, html:not([data-season="summer"]) 
 [data-season="autumn"] .stage:not([data-scene="4"]) .pines { fill: #94481f; }
 [data-season="autumn"] .sun { translate: 0 14svh; }
 .stage[data-scene="1"] { --roof: 0 !important; }
-.hills, .pines { transition: opacity 0.6s, fill 0.8s; }
 .drift { position: absolute; inset: 0; overflow: hidden; pointer-events: none; visibility: hidden; opacity: 0; transition: opacity 0.8s; --a: #f58fae; --b: #fff; --c: #f7b3c6; }
 :is([data-season="spring"], [data-season="autumn"]) .drift { visibility: visible; opacity: 1; }
 [data-season="autumn"] .drift { --a: #b8401a; --b: #e58a1c; --c: #7d3513; }
@@ -110,7 +109,7 @@ html:not([data-season="winter"]) .snow i { animation-play-state: paused; }
 .sky-5 { background: var(--blue); }
 .sky[data-on="true"]:not(.sky-0) { clip-path: circle(125% at 50% 78%); }
 
-.layer { position: absolute; z-index: -2; left: -1600px; bottom: 15svh; max-width: none; will-change: transform; transition: opacity 0.6s; }
+.layer { position: absolute; z-index: -2; left: -1600px; bottom: 15svh; max-width: none; will-change: transform; transition: opacity 0.6s, fill 0.8s; }
 .hills { fill: #0000001c; height: 40svh; transform: translateX(var(--far, 0)); }
 .pines { fill: #00000038; transform: translateX(var(--mid, 0)); }
 .stage[data-scene="1"] .pines { opacity: 0; }
