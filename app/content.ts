@@ -60,10 +60,22 @@ const en = {
   projects: {
     title: "Things I’ve built in the garage",
     code: "View the code",
-    items: [
-      { name: "Explico-te Línguas", text: "A website for a private language tutor, with timetables, prices and a booking form.", with: "React, MUI, PocketBase" },
-      { name: "Smart lockers", text: "An app that lets people store and swap parcels using smart lockers. A group project from my master’s.", with: "Angular, Docker, Kubernetes" },
-      { name: "Bins that say when they’re full", text: "Sensors measure how full each bin is, so collection rounds can be planned around it.", with: "Angular, Arduino, C#" },
+    groups: [
+      {
+        title: "Personal projects",
+        items: [
+          { name: "BMW i3 dashboard", text: "It tracks what my electric BMW costs to run: charging, consumption, battery health, and what petrol or diesel would have cost instead.", with: "Next.js, TypeScript, Supabase, BMW CarData API" },
+          { name: "Tasca cá, tasca lá", text: "A map of tascas, Portugal’s small, no-frills restaurants. People can suggest the ones that are missing.", with: "Next.js, TypeScript, Supabase, MapLibre" },
+          { name: "Explico-te Línguas", text: "A website for a private language tutor, with timetables, prices and a booking form.", with: "React, MUI, PocketBase" },
+        ],
+      },
+      {
+        title: "While studying",
+        items: [
+          { name: "Smart lockers", text: "An app that lets people store and swap parcels using smart lockers. A group project from my master’s.", with: "Angular, Docker, Kubernetes" },
+          { name: "Bins that say when they’re full", text: "Sensors measure how full each bin is, so collection rounds can be planned around it.", with: "Angular, Arduino, C#" },
+        ],
+      },
     ],
   },
   research: {
@@ -129,10 +141,22 @@ const pt: Content = {
   projects: {
     title: "Feito na garagem",
     code: "Ver o código",
-    items: [
-      { name: "Explico-te Línguas", text: "Um site de explicações de línguas, com horários, preços e formulário de marcação.", with: "React, MUI, PocketBase" },
-      { name: "Cacifos inteligentes", text: "Uma aplicação para guardar e trocar encomendas em cacifos inteligentes. Trabalho de grupo do mestrado.", with: "Angular, Docker, Kubernetes" },
-      { name: "Contentores que avisam quando estão cheios", text: "Sensores medem o nível de cada contentor do lixo, para planear a recolha a partir daí.", with: "Angular, Arduino, C#" },
+    groups: [
+      {
+        title: "Projetos pessoais",
+        items: [
+          { name: "Dashboard do BMW i3", text: "Mostra quanto me custa andar no meu BMW elétrico: carregamentos, consumo, saúde da bateria e o que teria gasto a gasolina ou a gasóleo.", with: "Next.js, TypeScript, Supabase, API BMW CarData" },
+          { name: "Tasca cá, tasca lá", text: "Um mapa de tascas espalhadas por Portugal. Se faltar alguma, qualquer pessoa pode sugeri-la.", with: "Next.js, TypeScript, Supabase, MapLibre" },
+          { name: "Explico-te Línguas", text: "Um site de explicações de línguas, com horários, preços e formulário de marcação.", with: "React, MUI, PocketBase" },
+        ],
+      },
+      {
+        title: "Durante os estudos",
+        items: [
+          { name: "Cacifos inteligentes", text: "Uma aplicação para guardar e trocar encomendas em cacifos inteligentes. Trabalho de grupo do mestrado.", with: "Angular, Docker, Kubernetes" },
+          { name: "Contentores que avisam quando estão cheios", text: "Sensores medem o nível de cada contentor do lixo, para planear a recolha a partir daí.", with: "Angular, Arduino, C#" },
+        ],
+      },
     ],
   },
   research: {
