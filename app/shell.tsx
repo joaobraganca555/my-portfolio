@@ -18,6 +18,7 @@ export const metadataFor = (lang: Lang): Metadata => ({
   metadataBase: new URL("https://www.joaobraganca.dev"),
   title: content[lang].title,
   description: content[lang].description,
+  openGraph: { images: { url: "/share.png", width: 1200, height: 630, alt: "João Bragança, software engineer in Porto, driving a black BMW cabrio through the snow" } },
   alternates: { canonical: lang === "en" ? "/" : "/pt", languages: showPortuguese ? { "en-GB": "/", "pt-PT": "/pt" } : undefined },
 });
 
