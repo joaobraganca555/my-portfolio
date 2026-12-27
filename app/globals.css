@@ -7,7 +7,8 @@
 @property --glass { syntax: "<number>"; inherits: true; initial-value: 0; }
 @property --open { syntax: "<number>"; inherits: true; initial-value: 0; }
 @property --car { syntax: "<color>"; inherits: true; initial-value: #11141d; }
-@property --w { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+@property --w { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@property --bob { syntax: "<length>"; inherits: false; initial-value: 0px; }
 
 :root {
   --ink: #17181a;

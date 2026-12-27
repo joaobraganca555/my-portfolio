@@ -122,6 +122,11 @@ export default function Drive({ t }: { t: Content["drive"] }) {
     const still = matchMedia("(prefers-reduced-motion: reduce)");
     let loose = false, raf = 0, last = performance.now(), travel = 0, speed = 0, e = 0, prevY = scrollY;
 
+    // Set on the parts that use them, not on the root: these change every frame, and a change there restyles the whole scene.
+    const find = (selector: string) => [...el.querySelectorAll<HTMLElement | SVGElement>(selector)];
+    const car = find(".car"), wheels = find(".spin"), body = find(".sprung"), hills = find(".hills"), trees = find(".pines"), road = find(".road"), route = find(".route"), reels = find(".odometer i");
+    const set = (targets: (HTMLElement | SVGElement)[], name: string, value: string) => targets.forEach((x) => x.style.setProperty(name, value));
+
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame);
       const dt = Math.min(now - last, 50) / 1000;
@@ -152,12 +157,12 @@ export default function Drive({ t }: { t: Content["drive"] }) {
       if (!still.matches) travel += speed * dt + (e < 0.05 ? scrolled * 0.5 : 0);
 
       drone(paused.current || e > 0.3 ? null : speed, Math.abs(scrolled) / Math.max(dt, 0.008), dt, clock > 1500 && clock < 4200);
-      el.style.setProperty("--e", e.toFixed(4));
-      el.style.setProperty("--w", `${(-travel * 0.75) % 360}deg`);
-      el.style.setProperty("--far", `${(((travel * 0.12) % TILE) + TILE) % TILE}px`);
-      el.style.setProperty("--mid", `${(((travel * 0.4) % TILE) + TILE) % TILE}px`);
-      el.style.setProperty("--near", `${(((travel * 1.1) % 240) + 240) % 240}px`);
-      el.style.setProperty("--bob", still.matches ? "0px" : `${Math.sin(travel / 95) * Math.min(3, speed / 180)}px`);
+      set(car, "--e", e.toFixed(4));
+      set(wheels, "--w", `${(-travel * 0.75) % 360}deg`);
+      set(hills, "--far", `${(((travel * 0.12) % TILE) + TILE) % TILE}px`);
+      set(trees, "--mid", `${(((travel * 0.4) % TILE) + TILE) % TILE}px`);
+      set(road, "--near", `${(((travel * 1.1) % 240) + 240) % 240}px`);
+      set(body, "--bob", still.matches ? "0px" : `${Math.sin(travel / 95) * Math.min(3, speed / 180)}px`);
 
       // Odometer: hold each year, then roll into the next one.
       const stop = years[Math.max(0, s - 2)];
@@ -167,8 +172,8 @@ export default function Drive({ t }: { t: Content["drive"] }) {
       const digits = [...String(whole)].map(Number);
       digits[3] += roll * roll * (3 - 2 * roll);
       if (digits[3] > 9) digits[2] += digits[3] - 9;
-      el.querySelectorAll<HTMLElement>(".odometer i").forEach((d, i) => d.style.setProperty("--d", digits[i].toFixed(3)));
-      el.style.setProperty("--route", mix(0, 1, (s - 2 + local) / years.length).toFixed(4));
+      reels.forEach((d, i) => d.style.setProperty("--d", digits[i].toFixed(3)));
+      set(route, "--route", mix(0, 1, (s - 2 + local) / years.length).toFixed(4));
     };
     raf = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(raf);

@@ -1,15 +1,17 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
-import { Archivo } from "next/font/google";
+import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { content, showPortuguese, type Lang } from "./content";
 import "./globals.css";
 import Wink from "./wink";
 
-const archivo = Archivo({
+// Archivo from Google Fonts, latin only, cut to weights 500-800 and widths 100-125%.
+const archivo = localFont({
+  src: "./archivo.woff2",
   variable: "--font-archivo",
-  subsets: ["latin"],
-  axes: ["wdth"],
+  weight: "500 800",
+  declarations: [{ prop: "font-stretch", value: "100% 125%" }],
 });
 
 export const metadataFor = (lang: Lang): Metadata => ({
