@@ -32,27 +32,27 @@ const en = {
     career: [
       {
         tab: "Degree", role: "Degree in Software Engineering", place: "ESTG, Polytechnic of Porto", dates: "September 2019 to August 2022",
-        text: "Three years learning how software is built. Before the last one was over, I already had my first developer job.",
+        text: "Three years learning how software is built. Before the last one was over, I already had my first job.",
         with: "",
       },
       {
         tab: "NOS", role: "Full Stack Developer", place: "NOS", dates: "March to September 2022",
-        text: "I replaced processes that lived in Access and VBA with a proper web application, and got the team into automated testing and deployment. A release could take up to an hour; I helped get that down to about ten minutes.",
+        text: "I was part of the move from Access and VBA processes to a web application on the SEAN stack. I pioneered the automation and optimisation of processes, deployments and development practices.",
         with: "Angular, Node.js, SQL, Jenkins",
       },
       {
         tab: "DEUS", role: "Frontend Developer", place: "DEUS: human(ity)-centered AI", dates: "September 2022 to July 2025",
-        text: "I led the front end of a platform that monitors influencer content: dashboards, search, and boxes drawn over what the AI detected. I also prototyped new AI features, built shared components and ran releases.",
+        text: "I led the front end of a platform that tracks what influencers produce and publish: dashboards, search and AI-assisted actions. I also prototyped new AI features, which were tested during my master’s.",
         with: "React, TypeScript, React Query, MUI, Azure",
       },
       {
         tab: "Master’s", role: "Master’s in Software Engineering", place: "ESTG, Polytechnic of Porto", dates: "September 2022 to December 2024",
-        text: "I did it while working at DEUS. For my thesis, I built a tool that analyses influencer videos, picking out the objects, logos, speech and text in them. It led to a paper published by Springer.",
+        text: "I did it while working at DEUS. For my thesis, I built a tool that analyses influencer videos, detecting the objects, logos, speech and text in them. The work also led to a research paper published by Springer.",
         with: "Python, YOLOv8, Whisper, microservices",
       },
       {
         tab: "BMW", role: "Full Stack Developer", place: "Critical TechWorks, for BMW Group", dates: "Since July 2025",
-        text: "I work on the software behind BMW Group car sales, including pricing and discounts. I build the screens, the APIs and services under them and the cloud they run on, and I pitch in when something breaks in production.",
+        text: "I work on the software behind BMW Group car sales, including pricing and discounts. I build the front end, the APIs, the services behind them and the cloud they run on, and I also do 24/7 operations.",
         with: "Angular, GraphQL, AWS, Terraform",
       },
     ],
