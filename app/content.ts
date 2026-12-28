@@ -103,7 +103,7 @@ const pt: Content = {
   nav: { career: "Percurso", projects: "Projetos", research: "Tese", life: "Tempo livre", contact: "Contacto" },
   other: { label: "EN", name: "View in English", href: "/" },
   drive: {
-    intro: "Engenheiro de software no Porto. Faço com que o complicado seja fácil de conduzir.",
+    intro: "Engenheiro de software no Porto. Um problema bem explicado é meio caminho andado.",
     email: "Escreve-me",
     curious: ["Gosto de saber", "como tudo funciona"],
     scroll: "Desliza para conduzir", careerTitle: "O meu percurso, ano a ano",
@@ -141,7 +141,7 @@ const pt: Content = {
   },
   tools: "Ferramentas que uso",
   projects: {
-    title: "Coisas que fiz na garagem",
+    title: "Alguns projetos que fiz",
     code: "Ver o código",
     groups: [
       {
@@ -162,17 +162,17 @@ const pt: Content = {
     ],
   },
   research: {
-    title: "Pus um programa a ver YouTube",
+    title: "Ensinei software a ver YouTube",
     text: "A minha tese de mestrado analisa vídeos: o que aparece, o que se diz e o que está escrito. Teve 18 valores e deu origem a um artigo publicado pela Springer.",
     paper: "Ler o artigo", code: "Ver o código",
     alt: "João Bragança sentado a uma mesa, com uma caneta na mão, a olhar para o lado",
     boxes: ["pessoa", "óculos", "caneta"],
   },
   life: {
-    title: "Bom café, umas corridas, algum ginásio, florestas sossegadas e um BMW antigo que precisa sempre de qualquer coisa.",
+    title: "Bom café, umas corridas, algum ginásio, vistas sossegadas e um BMW antigo que precisa sempre de alguma coisa.",
     coffee: "Uma máquina de café a tirar um expresso, ao lado de um moinho",
   },
-  contact: { title: "Tens alguma coisa para construir?", car: "O mesmo BMW à noite, com os faróis ligados" },
+  contact: { title: "Tens alguma coisa que gostarias de criar?", car: "O mesmo BMW à noite, com os faróis ligados" },
 };
 
 export const content: Record<Lang, Content> = { en, pt };
