@@ -103,7 +103,7 @@ const pt: Content = {
   nav: { career: "Percurso", projects: "Projetos", research: "Tese", life: "Tempo livre", contact: "Contacto" },
   other: { label: "EN", name: "View in English", href: "/" },
   drive: {
-    intro: "Engenheiro de software no Porto. Um problema bem explicado é meio caminho andado.",
+    intro: "Engenheiro de software no Porto, entre o código e a garagem.",
     email: "Escreve-me",
     curious: ["Gosto de saber", "como tudo funciona"],
     scroll: "Desliza para conduzir", careerTitle: "O meu percurso, ano a ano",
@@ -162,7 +162,7 @@ const pt: Content = {
     ],
   },
   research: {
-    title: "Ensinei software a ver YouTube",
+    title: "Ferramenta de extração e análise de dados multimédia: foco no processamento de vídeo e imagem",
     text: "A minha tese de mestrado analisa vídeos: o que aparece, o que se diz e o que está escrito. Teve 18 valores e deu origem a um artigo publicado pela Springer.",
     paper: "Ler o artigo", code: "Ver o código",
     alt: "João Bragança sentado a uma mesa, com uma caneta na mão, a olhar para o lado",
