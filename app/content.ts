@@ -103,7 +103,7 @@ const pt: Content = {
   nav: { career: "Percurso", projects: "Projetos", research: "Tese", life: "Tempo livre", contact: "Contacto" },
   other: { label: "EN", name: "View in English", href: "/" },
   drive: {
-    intro: "Engenheiro de software no Porto. E sim, o carro é meu.",
+    intro: "Engenheiro de software no Porto.",
     email: "Escreve-me",
     curious: ["Gosto de saber", "como tudo funciona"],
     scroll: "Desliza para conduzir", careerTitle: "O meu percurso, ano a ano",
@@ -162,7 +162,7 @@ const pt: Content = {
     ],
   },
   research: {
-    title: "Ferramenta de extração e análise de dados multimédia: foco no processamento de vídeo e imagem",
+    title: "Multimedia data extraction and analysis tool: focus on video and image processing",
     text: "A minha tese de mestrado analisa vídeos: o que aparece, o que se diz e o que está escrito. Teve 18 valores e deu origem a um artigo publicado pela Springer.",
     paper: "Ler o artigo", code: "Ver o código",
     alt: "João Bragança sentado a uma mesa, com uma caneta na mão, a olhar para o lado",
