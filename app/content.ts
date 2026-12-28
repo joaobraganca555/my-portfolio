@@ -42,7 +42,7 @@ const en = {
       },
       {
         tab: "DEUS", role: "Frontend Developer", place: "DEUS: human(ity)-centered AI", dates: "September 2022 to July 2025",
-        text: "I led the front end of a platform that tracks what influencers produce and publish: dashboards, search and AI-assisted actions. I also prototyped new AI features, which were tested during my master’s.",
+        text: "I led the front end of Influencer Monitor, a platform that helped self-regulatory organisations (SROs) identify violations in content produced by influencers. It had dashboards, search and AI-assisted actions. I also prototyped new AI features, which were tested during my master’s.",
         with: "React, TypeScript, React Query, MUI, Azure",
       },
       {
@@ -124,7 +124,7 @@ const pt: Content = {
       },
       {
         tab: "DEUS", role: "Frontend Developer", place: "DEUS: human(ity)-centered AI", dates: "De setembro de 2022 a julho de 2025",
-        text: "Liderei o frontend de uma plataforma que acompanha o que os influencers produzem e publicam. Dashboards, pesquisa e ações com ajuda de IA. Também fiz protótipos de funcionalidades novas com IA, que foram testados durante o meu mestrado.",
+        text: "Liderei o frontend do Influencer Monitor, uma plataforma que ajudou organismos de autorregulação (SRO) a identificar infrações em conteúdos de influencers. Dashboards, pesquisa e ações com ajuda de IA. Também fiz protótipos de funcionalidades novas com IA, que foram testados durante o meu mestrado.",
         with: "React, TypeScript, React Query, MUI, Azure",
       },
       {
