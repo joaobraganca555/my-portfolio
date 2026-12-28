@@ -97,8 +97,8 @@ export type Content = typeof en;
 
 const pt: Content = {
   title: "João Bragança — Engenheiro Informático no Porto",
-  description: "Engenheiro de software. Faço aplicações web que lidam com muitos dados, em React, Angular e TypeScript. Atualmente na Critical TechWorks (BMW Group).",
-  share: "João Bragança, engenheiro de software no Porto, a conduzir um BMW cabrio preto na neve",
+  description: "Engenheiro Informático. Faço aplicações web que lidam com muitos dados, em React, Angular e TypeScript. Atualmente na Critical TechWorks (BMW Group).",
+  share: "João Bragança, Engenheiro Informático no Porto, a conduzir um BMW cabrio preto na neve",
   sections: "Secções",
   nav: { career: "Percurso", projects: "Projetos", research: "Tese", life: "Tempo livre", contact: "Contacto" },
   other: { label: "EN", name: "View in English", href: "/" },
