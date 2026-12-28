@@ -1,8 +1,8 @@
 export type Lang = "en" | "pt";
 
-// Portuguese is hidden for now. To bring it back, set this to true: the menu button,
-// the search engine links and the /pt address all follow it.
-export const showPortuguese = false;
+// To hide Portuguese, set this to false: the menu button, the search engine links
+// and the /pt address all follow it.
+export const showPortuguese = true;
 
 // Odometer years per career stop. `to: 0` means this year.
 export const years = [
@@ -16,6 +16,7 @@ export const years = [
 const en = {
   title: "João Bragança — Software engineer in Porto",
   description: "Software engineer building data-heavy web applications in React, Angular and TypeScript. Currently at Critical TechWorks (BMW Group).",
+  share: "João Bragança, software engineer in Porto, driving a black BMW cabrio through the snow",
   sections: "Sections",
   nav: { career: "Career", projects: "Projects", research: "Thesis", life: "Life", contact: "Contact" },
   other: { label: "PT", name: "Ver em português", href: "/pt" },
@@ -96,81 +97,82 @@ export type Content = typeof en;
 
 const pt: Content = {
   title: "João Bragança — Engenheiro de software no Porto",
-  description: "Engenheiro de software. Desenvolvo aplicações web que lidam com muitos dados, em React, Angular e TypeScript. Atualmente na Critical TechWorks (BMW Group).",
+  description: "Engenheiro de software. Faço aplicações web que lidam com muitos dados, em React, Angular e TypeScript. Atualmente na Critical TechWorks (BMW Group).",
+  share: "João Bragança, engenheiro de software no Porto, a conduzir um BMW cabrio preto na neve",
   sections: "Secções",
-  nav: { career: "Percurso", projects: "Projetos", research: "Tese", life: "Lazer", contact: "Contacto" },
+  nav: { career: "Percurso", projects: "Projetos", research: "Tese", life: "Tempo livre", contact: "Contacto" },
   other: { label: "EN", name: "View in English", href: "/" },
   drive: {
-    intro: "Engenheiro de software no Porto. Pego em coisas complicadas e ponho-as a andar.",
-    email: "Enviar email",
-    curious: ["Gosto de saber como", "as coisas funcionam"],
-    scroll: "Desliza para arrancar", careerTitle: "O meu percurso, ano a ano",
+    intro: "Engenheiro de software no Porto. Faço com que o complicado seja fácil de conduzir.",
+    email: "Escreve-me",
+    curious: ["Gosto de saber", "como tudo funciona"],
+    scroll: "Desliza para conduzir", careerTitle: "O meu percurso, ano a ano",
     stops: "Paragens do percurso",
-    car: "Ilustração de um BMW E36 Cabrio em andamento, com o João ao volante",
-    boxes: ["condutor", "roda da frente", "roda de trás", "espelho", "farolim"],
+    car: "Ilustração de um BMW E36 Cabrio a andar, com o João ao volante",
+    boxes: ["condutor", "roda da frente", "roda de trás", "retrovisor", "farolim"],
     seasons: { spring: "Primavera", summer: "Verão", autumn: "Outono", winter: "Inverno" }, respray: "Pintar", painting: "A pintar", sound: "Som", stop: "Encostar", go: "Arrancar",
     career: [
       {
         tab: "Curso", role: "Licenciatura em Engenharia Informática", place: "ESTG, Politécnico do Porto", dates: "De setembro de 2019 a agosto de 2022",
-        text: "Três anos a aprender como se constrói software. Ainda não tinha acabado o último e já trabalhava como programador.",
+        text: "Três anos a aprender a fazer software. Antes de acabar o último, já tinha o meu primeiro emprego como programador.",
         with: "",
       },
       {
         tab: "NOS", role: "Full Stack Developer", place: "NOS", dates: "De março a setembro de 2022",
-        text: "Substituí processos que viviam em Access e VBA por uma aplicação web a sério, e puxei pela equipa para automatizar testes e lançamentos. Lançar uma versão chegava a demorar uma hora; passou a demorar cerca de dez minutos.",
+        text: "Troquei processos que viviam em Access e VBA por uma aplicação web como deve ser, e pus a equipa a automatizar testes e lançamentos. Lançar uma versão podia demorar uma hora; baixei isso para cerca de dez minutos.",
         with: "Angular, Node.js, SQL, Jenkins",
       },
       {
         tab: "DEUS", role: "Frontend Developer", place: "DEUS: human(ity)-centered AI", dates: "De setembro de 2022 a julho de 2025",
-        text: "Liderei o front end de uma plataforma que monitoriza conteúdo de influenciadores: dashboards, pesquisa e caixas desenhadas sobre o que a IA detetava. Também fiz protótipos de novas funcionalidades de IA, criei componentes partilhados e tratei dos lançamentos.",
+        text: "Liderei o front end de uma plataforma que acompanha o que os influenciadores publicam: dashboards, pesquisa e caixas desenhadas por cima do que a IA detetava. Também fiz protótipos de funcionalidades novas com IA, criei componentes partilhados e tratei dos lançamentos.",
         with: "React, TypeScript, React Query, MUI, Azure",
       },
       {
         tab: "Mestrado", role: "Mestrado em Engenharia Informática", place: "ESTG, Politécnico do Porto", dates: "De setembro de 2022 a dezembro de 2024",
-        text: "Fiz o mestrado enquanto trabalhava na DEUS. Na tese, criei uma ferramenta que analisa vídeos de influenciadores e identifica objetos, logótipos, o que é dito e o texto que aparece. Deu origem a um artigo publicado pela Springer.",
+        text: "Fiz o mestrado enquanto trabalhava na DEUS. Para a tese, criei uma ferramenta que analisa vídeos de influenciadores e apanha os objetos, os logótipos, o que se diz e o texto que aparece. Daí saiu um artigo publicado pela Springer.",
         with: "Python, YOLOv8, Whisper, microsserviços",
       },
       {
         tab: "BMW", role: "Full Stack Developer", place: "Critical TechWorks, para o BMW Group", dates: "Desde julho de 2025",
-        text: "Trabalho no software por trás das vendas de automóveis do BMW Group, incluindo preços e descontos. Faço os ecrãs, as API e os serviços que os alimentam e a cloud onde tudo corre, e dou uma ajuda quando algo falha em produção.",
+        text: "Trabalho no software que está por trás da venda de carros do BMW Group, incluindo preços e descontos. Faço os ecrãs, as API e os serviços que os suportam e a cloud onde tudo corre, e ajudo quando alguma coisa avaria em produção.",
         with: "Angular, GraphQL, AWS, Terraform",
       },
     ],
   },
   tools: "Ferramentas que uso",
   projects: {
-    title: "Feito na garagem",
+    title: "Coisas que fiz na garagem",
     code: "Ver o código",
     groups: [
       {
         title: "Projetos pessoais",
         items: [
-          { name: "Dashboard do BMW i3", text: "Mostra quanto me custa andar no meu BMW elétrico: carregamentos, consumo, saúde da bateria e o que teria gasto a gasolina ou a gasóleo.", with: "Next.js, TypeScript, Supabase, API BMW CarData" },
-          { name: "Tasca cá, tasca lá", text: "Um mapa de tascas espalhadas por Portugal. Se faltar alguma, qualquer pessoa pode sugeri-la.", with: "Next.js, TypeScript, Supabase, MapLibre" },
-          { name: "Explico-te Línguas", text: "Um site de explicações de línguas, com horários, preços e formulário de marcação.", with: "React, MUI, PocketBase" },
+          { name: "Dashboard do BMW i3", text: "Mostra quanto me custa andar com o meu BMW elétrico: carregamentos, consumo, estado da bateria e quanto teria gasto se fosse a gasolina ou a gasóleo.", with: "Next.js, TypeScript, Supabase, API BMW CarData" },
+          { name: "Tasca cá, tasca lá", text: "Um mapa das tascas portuguesas. Falta alguma? Qualquer pessoa a pode sugerir.", with: "Next.js, TypeScript, Supabase, MapLibre" },
+          { name: "Explico-te Línguas", text: "Um site para quem dá explicações de línguas, com horários, preços e um formulário para marcar aulas.", with: "React, MUI, PocketBase" },
         ],
       },
       {
-        title: "Durante os estudos",
+        title: "Enquanto estudava",
         items: [
-          { name: "Cacifos inteligentes", text: "Uma aplicação para guardar e trocar encomendas em cacifos inteligentes. Trabalho de grupo do mestrado.", with: "Angular, Docker, Kubernetes" },
-          { name: "Contentores que avisam quando estão cheios", text: "Sensores medem o nível de cada contentor do lixo, para planear a recolha a partir daí.", with: "Angular, Arduino, C#" },
+          { name: "Cacifos inteligentes", text: "Uma aplicação para guardar e trocar encomendas através de cacifos inteligentes. Trabalho de grupo do mestrado.", with: "Angular, Docker, Kubernetes" },
+          { name: "Caixotes do lixo que avisam quando estão cheios", text: "Sensores medem até onde vai o lixo em cada caixote, para planear as voltas da recolha.", with: "Angular, Arduino, C#" },
         ],
       },
     ],
   },
   research: {
-    title: "Ensinei um programa a ver YouTube",
-    text: "A minha tese de mestrado interpreta vídeos: o que se vê, o que se diz e o que está escrito. Teve 18 valores e deu origem a um artigo publicado pela Springer.",
+    title: "Pus um programa a ver YouTube",
+    text: "A minha tese de mestrado analisa vídeos: o que aparece, o que se diz e o que está escrito. Teve 18 valores e deu origem a um artigo publicado pela Springer.",
     paper: "Ler o artigo", code: "Ver o código",
     alt: "João Bragança sentado a uma mesa, com uma caneta na mão, a olhar para o lado",
     boxes: ["pessoa", "óculos", "caneta"],
   },
   life: {
-    title: "Bom café, alguma corrida, algum ginásio, o sossego da floresta e um BMW antigo que tem sempre qualquer coisa para arranjar.",
-    coffee: "Uma máquina de café expresso a tirar um café, ao lado de um moinho de café",
+    title: "Bom café, umas corridas, algum ginásio, florestas sossegadas e um BMW antigo que precisa sempre de qualquer coisa.",
+    coffee: "Uma máquina de café a tirar um expresso, ao lado de um moinho",
   },
-  contact: { title: "Vamos construir alguma coisa?", car: "O mesmo BMW à noite, com os faróis ligados" },
+  contact: { title: "Tens alguma coisa para construir?", car: "O mesmo BMW à noite, com os faróis ligados" },
 };
 
 export const content: Record<Lang, Content> = { en, pt };
