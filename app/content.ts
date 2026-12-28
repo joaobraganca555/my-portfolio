@@ -103,7 +103,7 @@ const pt: Content = {
   nav: { career: "Percurso", projects: "Projetos", research: "Tese", life: "Tempo livre", contact: "Contacto" },
   other: { label: "EN", name: "View in English", href: "/" },
   drive: {
-    intro: "Engenheiro de software no Porto, entre o código e a garagem.",
+    intro: "Engenheiro de software no Porto. E sim, o carro é meu.",
     email: "Escreve-me",
     curious: ["Gosto de saber", "como tudo funciona"],
     scroll: "Desliza para conduzir", careerTitle: "O meu percurso, ano a ano",
