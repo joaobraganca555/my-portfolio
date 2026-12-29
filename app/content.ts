@@ -87,7 +87,7 @@ const en = {
     boxes: ["person", "glasses", "pen"],
   },
   life: {
-    title: "Good coffee, a bit of running, a bit of gym, quiet forests, and an old BMW that always needs something.",
+    title: "Good coffee, a bit of running, a bit of gym, quiet views, and an old BMW that always needs something.",
     coffee: "An espresso machine pouring a coffee next to a grinder",
   },
   contact: { title: "Need something built?", car: "The same BMW at night, headlights on" },
@@ -169,7 +169,7 @@ const pt: Content = {
     boxes: ["pessoa", "óculos", "caneta"],
   },
   life: {
-    title: "Bom café, umas corridas, algum ginásio, vistas sossegadas e um BMW antigo que precisa sempre de alguma coisa.",
+    title: "Bom café, umas corridas, algum ginásio, boas paisagens e um BMW antigo que precisa sempre de alguma coisa.",
     coffee: "Uma máquina de café a tirar um expresso, ao lado de um moinho",
   },
   contact: { title: "Tens alguma coisa que gostarias de criar?", car: "O mesmo BMW à noite, com os faróis ligados" },
