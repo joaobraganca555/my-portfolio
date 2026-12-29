@@ -50,6 +50,9 @@ function hit(at: number, volume: number, freq: number, decay: number) {
 
 export function toggleSound(next: boolean) {
   on = next;
+  // iOS mutes Web Audio on silent mode unless the page says it is playing media (Safari 16.4+).
+  const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
+  if (session) session.type = on ? "playback" : "auto";
   if (!ctx) setup();
   if (on) ctx!.resume();
   master.gain.setTargetAtTime(on ? 0.8 : 0, ctx!.currentTime, 0.08);
