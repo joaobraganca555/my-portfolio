@@ -51,6 +51,7 @@ export default function Home({ lang }: { lang: Lang }) {
             <p>{t.research.text}</p>
             <div className="actions">
               <a className="btn" href="https://link.springer.com/chapter/10.1007/978-3-031-83117-1_27"><Book />{t.research.paper}</a>
+              <a className="btn quiet" href="https://hdl.handle.net/10400.22/26891"><Book />{t.research.thesis}</a>
               <a className="btn quiet" href="https://github.com/joaobraganca555/ExtractionAnalysisTool"><Code />{t.research.code}</a>
             </div>
           </div>
