@@ -1,9 +1,10 @@
 import type { Content } from "./content";
-import { Code } from "./icons";
+import { Code, Play } from "./icons";
 
+const demo = "https://i3.joaobraganca.dev/demo";
 // Same groups and order as `projects.groups` in content.ts.
-const repos = [
-  [null, null, "https://github.com/joaobraganca555/ExplicoTeLinguas"],
+const links = [
+  [demo, null, "https://github.com/joaobraganca555/ExplicoTeLinguas"],
   ["https://github.com/joaobraganca555/LockerServiceFrontend", null],
 ];
 
@@ -79,7 +80,7 @@ export default function Garage({ t }: { t: Content["projects"] }) {
       <h3>{group.title}</h3>
       <ul className="bays">
         {group.items.map((p, i) => {
-          const repo = repos[g][i];
+          const href = links[g][i], label = href === demo ? t.demo : t.code;
           return (
             <li key={p.name}>
               <div className="bay" aria-hidden="true">
@@ -89,7 +90,7 @@ export default function Garage({ t }: { t: Content["projects"] }) {
               <h4>{p.name}</h4>
               <p>{p.text}</p>
               <p className="with">{p.with}</p>
-              {repo && <a className="btn" href={repo} aria-label={`${t.code}: ${p.name}`}><Code />{t.code}</a>}
+              {href && <a className="btn" href={href} aria-label={`${label}: ${p.name}`}>{href === demo ? <Play /> : <Code />}{label}</a>}
             </li>
           );
         })}
