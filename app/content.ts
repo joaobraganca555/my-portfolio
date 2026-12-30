@@ -60,7 +60,7 @@ const en = {
   tools: "Tools I use",
   projects: {
     title: "Things I’ve built in the garage",
-    code: "View the code",
+    code: "View the code", demo: "Try the demo",
     groups: [
       {
         title: "Personal projects",
@@ -142,7 +142,7 @@ const pt: Content = {
   tools: "Ferramentas que uso",
   projects: {
     title: "Alguns projetos que fiz",
-    code: "Ver o código",
+    code: "Ver o código", demo: "Ver a demo",
     groups: [
       {
         title: "Projetos pessoais",
