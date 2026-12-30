@@ -82,7 +82,7 @@ const en = {
   research: {
     title: "I taught software to watch YouTube",
     text: "My master’s thesis analyses videos: what’s on screen, what’s said and what’s written. It scored 18 out of 20 and led to a paper published by Springer.",
-    paper: "Read the paper", code: "View the code",
+    paper: "Read the paper", thesis: "Read the thesis", code: "View the code",
     alt: "João Bragança at a table, holding a pen and looking to the side",
     boxes: ["person", "glasses", "pen"],
   },
@@ -164,7 +164,7 @@ const pt: Content = {
   research: {
     title: "Multimedia data extraction and analysis tool: focus on video and image processing",
     text: "A minha tese de mestrado analisa vídeos: o que aparece, o que se diz e o que está escrito. Tive 18 valores e a tese deu origem a um artigo publicado pela Springer.",
-    paper: "Ler o artigo", code: "Ver o código",
+    paper: "Ler o artigo", thesis: "Ler a tese", code: "Ver o código",
     alt: "João Bragança sentado a uma mesa, com uma caneta na mão, a olhar para o lado",
     boxes: ["pessoa", "óculos", "caneta"],
   },
